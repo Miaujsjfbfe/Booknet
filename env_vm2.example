@@ -1,0 +1,5 @@
+# Pegar en booknet-2 -> /opt/booknet/.env   (misma clave 123456789 que en VM1)
+SPRING_DATASOURCE_USERNAME=root
+SPRING_DATASOURCE_PASSWORD=123456789
+SPRING_DATASOURCE_URL_USUARIOS=jdbc:mysql://mysql:3306/db_usuarios?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+SPRING_DATASOURCE_URL_REPORTES=jdbc:mysql://mysql:3306/db_reportes?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC

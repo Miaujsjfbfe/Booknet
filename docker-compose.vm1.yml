@@ -1,3 +1,5 @@
+# VM1 (booknet-1): libro, multas, prestamos
+# Las credenciales y URLs viven en /opt/booknet/.env (NO se sube al repo)
 services:
   ms-libro:
     image: 334916334648.dkr.ecr.us-east-1.amazonaws.com/booknet-ms-libro:${IMAGE_TAG:-latest}
@@ -5,9 +7,10 @@ services:
     ports:
       - "8081:8081"
     environment:
-      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_LIBRO}
-      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
-      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_LIBRO:?falta en .env}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?falta en .env}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?falta en .env}
+      JAVA_TOOL_OPTIONS: "-Xmx300m"
     restart: unless-stopped
 
   ms-multas:
@@ -16,9 +19,10 @@ services:
     ports:
       - "8082:8082"
     environment:
-      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_MULTAS}
-      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
-      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_MULTAS:?falta en .env}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?falta en .env}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?falta en .env}
+      JAVA_TOOL_OPTIONS: "-Xmx300m"
     restart: unless-stopped
 
   ms-prestamos:
@@ -27,7 +31,10 @@ services:
     ports:
       - "8083:8083"
     environment:
-      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_PRESTAMOS}
-      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
-      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_PRESTAMOS:?falta en .env}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?falta en .env}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?falta en .env}
+      LIBRO_URL: http://ms-libro:8081          # mismo compose -> nombre del servicio
+      USUARIO_URL: ${USUARIOS_URL:?falta en .env}   # esta en VM2
+      JAVA_TOOL_OPTIONS: "-Xmx300m"
     restart: unless-stopped

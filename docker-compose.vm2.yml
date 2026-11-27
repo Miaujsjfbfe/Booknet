@@ -1,13 +1,36 @@
+# VM2 (booknet-2): mysql, usuarios, reportes
+# Las credenciales y URLs viven en /opt/booknet/.env (NO se sube al repo)
 services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?falta en .env}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
   ms-usuarios:
     image: 334916334648.dkr.ecr.us-east-1.amazonaws.com/booknet-ms-usuarios:${IMAGE_TAG:-latest}
     container_name: ms-usuarios
     ports:
       - "8084:8084"
     environment:
-      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_USUARIOS}
-      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
-      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_USUARIOS:?falta en .env}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?falta en .env}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?falta en .env}
+      JAVA_TOOL_OPTIONS: "-Xmx300m"
+    depends_on:
+      mysql:
+        condition: service_healthy
     restart: unless-stopped
 
   ms-reportes:
@@ -16,7 +39,14 @@ services:
     ports:
       - "8085:8085"
     environment:
-      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_REPORTES}
-      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
-      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_REPORTES:?falta en .env}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:?falta en .env}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:?falta en .env}
+      JAVA_TOOL_OPTIONS: "-Xmx300m"
+    depends_on:
+      mysql:
+        condition: service_healthy
     restart: unless-stopped
+
+volumes:
+  mysql_data:

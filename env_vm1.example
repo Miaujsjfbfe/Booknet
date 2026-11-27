@@ -1,0 +1,7 @@
+# Pegar en booknet-1 -> /opt/booknet/.env   (cambia 123456789)
+SPRING_DATASOURCE_USERNAME=root
+SPRING_DATASOURCE_PASSWORD=123456789
+SPRING_DATASOURCE_URL_LIBRO=jdbc:mysql://172.31.90.103:3306/db_libros?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+SPRING_DATASOURCE_URL_MULTAS=jdbc:mysql://172.31.90.103:3306/db_multas?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+SPRING_DATASOURCE_URL_PRESTAMOS=jdbc:mysql://172.31.90.103:3306/db_prestamos?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+USUARIOS_URL=http://172.31.90.103:8084
