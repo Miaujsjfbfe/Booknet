@@ -1,6 +1,7 @@
 name: deploy-ms-multas
 
 on:
+  workflow_dispatch:
   push:
     branches: [master]
     paths:

@@ -1,6 +1,7 @@
 name: deploy-ms-prestamos
 
 on:
+  workflow_dispatch:
   push:
     branches: [master]
     paths:

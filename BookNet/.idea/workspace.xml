@@ -10,22 +10,7 @@
       <change beforePath="$PROJECT_DIR$/.github/workflows/deploy-ms-prestamos.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy-ms-prestamos.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.github/workflows/deploy-ms-reportes.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy-ms-reportes.yml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.github/workflows/deploy-ms-usuarios.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy-ms-usuarios.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.vm1.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.vm1.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docker-compose.vm2.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.vm2.yml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-libro/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Controller/LibroController.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Controller/LibroController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/MsLibroApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/MsLibroApplication.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Service/LibroService.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Service/LibroService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-libro/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-multas/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/ms-multas/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-multas/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ms-multas/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-reportes/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/ms-reportes/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-reportes/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ms-reportes/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-usuarios/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/ms-usuarios/Dockerfile" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-usuarios/src/main/java/com/booknet/ms_usuarios/Model/Usuario.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-usuarios/src/main/java/com/booknet/ms_usuarios/Model/Usuario.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-usuarios/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ms-usuarios/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
