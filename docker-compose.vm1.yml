@@ -13,6 +13,7 @@ services:
       JAVA_TOOL_OPTIONS: "-Xmx300m"
     restart: unless-stopped
 
+
   ms-multas:
     image: 334916334648.dkr.ecr.us-east-1.amazonaws.com/booknet-ms-multas:${IMAGE_TAG:-latest}
     container_name: ms-multas
