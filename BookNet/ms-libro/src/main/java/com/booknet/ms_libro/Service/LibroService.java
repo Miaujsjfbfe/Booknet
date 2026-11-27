@@ -3,6 +3,7 @@ package com.booknet.ms_libro.Service;
 import com.booknet.ms_libro.Model.Categoria;
 import com.booknet.ms_libro.Model.Libro;
 import com.booknet.ms_libro.Repository.LibroRepository;
+import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -71,6 +72,36 @@ public class LibroService {
         libro.setCategoria(datos.getCategoria());
         libro.setTotalStock(datos.getTotalStock());
         libro.setStockDisponible(datos.getStockDisponible());
+
+        return libroRepository.save(libro);
+    }
+
+    // ACTUALIZAR STOCK (cantidad negativa para descontar, positiva para devolver)
+    @Transactional
+    public Libro actualizarStock(Long id, Integer cantidad) {
+        if (cantidad == null || cantidad == 0) {
+            log.warn("Cantidad inválida ({}) al intentar actualizar stock del libro ID {}", cantidad, id);
+            throw new RuntimeException("La cantidad para actualizar el stock no puede ser nula ni cero.");
+        }
+
+        Libro libro = buscarPorId(id);
+        int stockActual = (libro.getStockDisponible() != null) ? libro.getStockDisponible() : 0;
+        int nuevoStock = stockActual + cantidad;
+
+        if (nuevoStock < 0) {
+            log.warn("Stock insuficiente para libro ID {}. Stock actual: {}, cambio solicitado: {}",
+                    id, stockActual, cantidad);
+            throw new RuntimeException("No hay suficiente stock disponible para este libro.");
+        }
+
+        if (libro.getTotalStock() != null && nuevoStock > libro.getTotalStock()) {
+            log.warn("El nuevo stock ({}) supera el stock total ({}) del libro ID {}",
+                    nuevoStock, libro.getTotalStock(), id);
+            throw new RuntimeException("El stock disponible no puede superar el stock total del libro.");
+        }
+
+        libro.setStockDisponible(nuevoStock);
+        log.info("Stock actualizado para libro ID {}: {} -> {}", id, stockActual, nuevoStock);
 
         return libroRepository.save(libro);
     }

@@ -1,0 +1,33 @@
+services:
+  ms-libro:
+    image: 334916334648.dkr.ecr.us-east-1.amazonaws.com/booknet-ms-libro:${IMAGE_TAG:-latest}
+    container_name: ms-libro
+    ports:
+      - "8081:8081"
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_LIBRO}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+    restart: unless-stopped
+
+  ms-multas:
+    image: 334916334648.dkr.ecr.us-east-1.amazonaws.com/booknet-ms-multas:${IMAGE_TAG:-latest}
+    container_name: ms-multas
+    ports:
+      - "8082:8082"
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_MULTAS}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+    restart: unless-stopped
+
+  ms-prestamos:
+    image: 334916334648.dkr.ecr.us-east-1.amazonaws.com/booknet-ms-prestamos:${IMAGE_TAG:-latest}
+    container_name: ms-prestamos
+    ports:
+      - "8083:8083"
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_PRESTAMOS}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+    restart: unless-stopped

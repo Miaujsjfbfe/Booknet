@@ -1,7 +1,7 @@
 package com.booknet.ms_usuarios.Model;
+import lombok.*;
 
 import jakarta.persistence.*;
-import lombok.*;
 
 import java.time.LocalDateTime;
 

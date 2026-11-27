@@ -1,0 +1,53 @@
+name: deploy-ms-libro
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'ms-libro/**'
+      - '.github/workflows/deploy-ms-libro.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build y push
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          REPO: booknet-ms-libro
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          IMAGE="$REGISTRY/$REPO:$IMAGE_TAG"
+          docker build -t "$IMAGE" ./ms-libro
+          docker push "$IMAGE"
+
+      - name: Deploy via SSM
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          REPO: booknet-ms-libro
+          IMAGE_TAG: ${{ github.sha }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          INSTANCE_ID: ${{ secrets.INSTANCE_ID_VM1 }}
+        run: |
+          aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name "AWS-RunShellScript" \
+            --parameters 'commands=[
+              "aws ecr get-login-password --region '"$AWS_REGION"' | docker login --username AWS --password-stdin '"$REGISTRY"'",
+              "sudo docker pull '"$REGISTRY/$REPO:$IMAGE_TAG"'",
+              "sudo docker stop ms-libro || true",
+              "sudo docker rm ms-libro || true",
+              "sudo docker run -d --name ms-libro -p 8081:8081 '"$REGISTRY/$REPO:$IMAGE_TAG"'"
+            ]'

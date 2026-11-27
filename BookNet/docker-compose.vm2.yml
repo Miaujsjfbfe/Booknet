@@ -1,0 +1,22 @@
+services:
+  ms-usuarios:
+    image: 334916334648.dkr.ecr.us-east-1.amazonaws.com/booknet-ms-usuarios:${IMAGE_TAG:-latest}
+    container_name: ms-usuarios
+    ports:
+      - "8084:8084"
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_USUARIOS}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+    restart: unless-stopped
+
+  ms-reportes:
+    image: 334916334648.dkr.ecr.us-east-1.amazonaws.com/booknet-ms-reportes:${IMAGE_TAG:-latest}
+    container_name: ms-reportes
+    ports:
+      - "8085:8085"
+    environment:
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL_REPORTES}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-root}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-root}
+    restart: unless-stopped

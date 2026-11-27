@@ -63,6 +63,15 @@ public class LibroController {
         return ResponseEntity.ok(libroActualizado);
     }
 
+    // ACTUALIZAR STOCK
+    @PatchMapping("/{id}/stock")
+    public ResponseEntity<Libro> actualizarStock(
+            @PathVariable Long id,
+            @RequestParam Integer cantidad) {
+        Libro libroActualizado = libroService.actualizarStock(id, cantidad);
+        return ResponseEntity.ok(libroActualizado);
+    }
+
     // ELIMINAR
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {

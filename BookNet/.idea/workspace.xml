@@ -5,36 +5,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="df7ad6fb-d3fe-4c70-b28b-1fcead1c476e" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Exception/GlobalExceptionHandler.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-multas/src/main/java/com/booknet/ms_multas/Controller/MultaController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-multas/src/main/java/com/booknet/ms_multas/Model/EstadoMulta.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-multas/src/main/java/com/booknet/ms_multas/Model/Multa.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-multas/src/main/java/com/booknet/ms_multas/Repository/MultaRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-multas/src/main/java/com/booknet/ms_multas/Service/MultaService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-prestamos/src/main/java/com/booknet/ms_prestamos/Controller/PrestamoController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-prestamos/src/main/java/com/booknet/ms_prestamos/Model/EstadoPrestamo.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-prestamos/src/main/java/com/booknet/ms_prestamos/Model/Prestamo.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-prestamos/src/main/java/com/booknet/ms_prestamos/Repository/PrestamoRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-prestamos/src/main/java/com/booknet/ms_prestamos/Service/PrestamoService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-reportes/src/main/java/com/booknet/ms_reportes/Controller/ReporteController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-reportes/src/main/java/com/booknet/ms_reportes/DTO/ReporteMultasDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-reportes/src/main/java/com/booknet/ms_reportes/DTO/ReportePrestamosDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-reportes/src/main/java/com/booknet/ms_reportes/DTO/ResumenGeneralDTO.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-reportes/src/main/java/com/booknet/ms_reportes/Service/ReporteService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-usuarios/src/main/java/com/booknet/ms_usuarios/Controller/UsuarioController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-usuarios/src/main/java/com/booknet/ms_usuarios/Model/Roles.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-usuarios/src/main/java/com/booknet/ms_usuarios/Model/Usuario.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-usuarios/src/main/java/com/booknet/ms_usuarios/Repository/UsuarioRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/ms-usuarios/src/main/java/com/booknet/ms_usuarios/Service/UsuarioService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/deploy-ms-libro.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy-ms-libro.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/deploy-ms-multas.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy-ms-multas.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/deploy-ms-prestamos.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy-ms-prestamos.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/deploy-ms-reportes.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy-ms-reportes.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.github/workflows/deploy-ms-usuarios.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy-ms-usuarios.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.vm1.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.vm1.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.vm2.yml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.vm2.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-libro/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Controller/LibroController.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Controller/LibroController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Model/Libro.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Model/Libro.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Repository/LibroRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Repository/LibroRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/MsLibroApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/MsLibroApplication.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Service/LibroService.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/src/main/java/com/booknet/ms_libro/Service/LibroService.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ms-libro/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ms-libro/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-multas/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/ms-multas/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ms-multas/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ms-multas/src/main/resources/application.properties" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ms-prestamos/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ms-prestamos/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-reportes/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/ms-reportes/Dockerfile" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ms-reportes/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ms-reportes/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-usuarios/Dockerfile" beforeDir="false" afterPath="$PROJECT_DIR$/ms-usuarios/Dockerfile" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ms-usuarios/src/main/java/com/booknet/ms_usuarios/Model/Usuario.java" beforeDir="false" afterPath="$PROJECT_DIR$/ms-usuarios/src/main/java/com/booknet/ms_usuarios/Model/Usuario.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ms-usuarios/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/ms-usuarios/src/main/resources/application.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -47,6 +37,7 @@
       <list>
         <option value="Enum" />
         <option value="Class" />
+        <option value="Dockerfile" />
       </list>
     </option>
   </component>
@@ -60,6 +51,9 @@
       </MavenGeneralSettings>
     </option>
   </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4
 }</component>
@@ -71,22 +65,22 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "Spring Boot.BaseDatosApplication.executor": "Run",
-    "Spring Boot.MsLibroApplication.executor": "Run",
-    "Spring Boot.MsMultasApplication.executor": "Run",
-    "Spring Boot.MsPrestamosApplication.executor": "Run",
-    "Spring Boot.MsUsuariosApplication.executor": "Run",
-    "git-widget-placeholder": "master",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "C:/Users/pazoy/Desktop/Java Electivo/BookNet"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Spring Boot.BaseDatosApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.MsLibroApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.MsMultasApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.MsPrestamosApplication.executor&quot;: &quot;Run&quot;,
+    &quot;Spring Boot.MsUsuariosApplication.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/pazoy/Desktop/Java Electivo/BookNet&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>

@@ -1,0 +1,53 @@
+name: deploy-ms-usuarios
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'ms-usuarios/**'
+      - '.github/workflows/deploy-ms-usuarios.yml'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      - id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build y push
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          REPO: booknet-ms-usuarios
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          IMAGE="$REGISTRY/$REPO:$IMAGE_TAG"
+          docker build -t "$IMAGE" ./ms-usuarios
+          docker push "$IMAGE"
+
+      - name: Deploy via SSM
+        env:
+          REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          REPO: booknet-ms-usuarios
+          IMAGE_TAG: ${{ github.sha }}
+          AWS_REGION: ${{ secrets.AWS_REGION }}
+          INSTANCE_ID: ${{ secrets.INSTANCE_ID_VM2 }}
+        run: |
+          aws ssm send-command \
+            --instance-ids "$INSTANCE_ID" \
+            --document-name "AWS-RunShellScript" \
+            --parameters 'commands=[
+              "aws ecr get-login-password --region '"$AWS_REGION"' | docker login --username AWS --password-stdin '"$REGISTRY"'",
+              "sudo docker pull '"$REGISTRY/$REPO:$IMAGE_TAG"'",
+              "sudo docker stop ms-usuarios || true",
+              "sudo docker rm ms-usuarios || true",
+              "sudo docker run -d --name ms-usuarios -p 8084:8084 '"$REGISTRY/$REPO:$IMAGE_TAG"'"
+            ]'
